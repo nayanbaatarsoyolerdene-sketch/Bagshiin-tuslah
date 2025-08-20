@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher's Assistant Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+        }
+        
+        .sidebar {
+            transition: all 0.3s;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+        }
+        
+        .bg-gradient-to-r {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+        
+        .bg-primary {
+            background-color: var(--primary);
+        }
+        
+        .bg-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .bg-accent {
+            background-color: var(--accent);
+        }
+        .sidebar-collapsed {
+            width: 70px;
+        }
+        .sidebar-collapsed .nav-text {
+            display: none;
+        }
+        .main-content {
+            transition: all 0.3s;
+        }
+        .chart-container {
+            height: 300px;
+        }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Login Page -->
+    <div id="login-page" class="min-h-screen flex items-center justify-center bg-gradient-to-r from-blue-500 to-indigo-600">
+        <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-md">
+            <div class="text-center mb-8">
+                <div class="flex justify-center mb-4">
+                    <img src="https://img.freepik.com/free-vector/hand-drawn-mongolian-teacher_23-2149430446.jpg" alt="Багш" class="h-32 w-32 rounded-full object-cover border-4 border-white shadow-lg">
+                </div>
+                <h1 class="text-3xl font-bold text-gray-800">Teacher's Assistant</h1>
+                <p class="text-gray-600">Багшийн туслах системд тавтай морилно уу</p>
+            </div>
+            <form id="login-form" class="space-y-6">
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Gmail хаяг</label>
+                    <input type="email" id="email" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Нууц үг</label>
+                    <input type="password" id="password" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                        Нэвтрэх
+                    </button>
+                </div>
+            </form>
+            <div class="mt-4 text-center">
+                <a href="#" class="text-sm text-blue-600 hover:underline">Нууц үгээ мартсан?</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard (Hidden by default) -->
+    <div id="dashboard" class="hidden min-h-screen flex">
+        <!-- Sidebar -->
+        <div id="sidebar" class="sidebar bg-gray-800 text-white w-64 min-h-screen flex flex-col">
+            <div class="p-4 flex items-center justify-between border-b border-gray-700">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-chalkboard-teacher text-2xl"></i>
+                    <span class="text-xl font-semibold">Багшийн Туслах</span>
+                </div>
+                <button id="toggle-sidebar" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto">
+                <nav class="mt-6">
+                    <div class="px-4">
+                        <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">
+                             Үндсэн цэс
+                        </div>
+                        <ul>
+                            <li class="mb-1">
+                                <a href="#" class="nav-link active" data-page="dashboard">
+                                    <i class="fas fa-tachometer-alt mr-3"></i>
+                                    <span class="nav-text">Хяналтын самбар</span>
+                                </a>
+                            </li>
+                            <li class="mb-1">
+                                <a href="#" class="nav-link" data-page="achievements">
+                                    <i class="fas fa-trophy mr-3"></i>
+                                    <span class="nav-text">Амжилт</span>
+                                </a>
+                            </li>
+                            <li class="mb-1">
+                                <a href="#" class="nav-link" data-page="risk-assessment">
+                                    <i class="fas fa-exclamation-triangle mr-3"></i>
+                                    <span class="nav-text">Эрсдлийн судалгаа</span>
+                                </a>
+                            </li>
+                            <li class="mb-1">
+                                <a href="#" class="nav-link" data-page="psych-support">
+                                    <i class="fas fa-heart mr-3"></i>
+                                    <span class="nav-text">Сэтгэл зүйн тусламж</span>
+                                </a>
+                            </li>
+                            <li class="mb-1">
+                                <a href="#" class="nav-link" data-page="profile">
+                                    <i class="fas fa-user mr-3"></i>
+                                    <span class="nav-text">Хувийн мэдээлэл</span>
+                                </a>
+                            </li>
+                            <li class="mb-1 teacher-only hidden">
+                                <a href="#" class="nav-link" data-page="manage-surveys">
+                                    <i class="fas fa-poll mr-3"></i>
+                                    <span class="nav-text">Судалгаа удирдах</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <div class="p-4 border-t border-gray-700">
+                <button id="logout-btn" class="flex items-center text-gray-300 hover:text-white w-full">
+                    <i class="fas fa-sign-out-alt mr-3"></i>
+                    <span class="nav-text">Гарах</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="main-content" class="main-content flex-1 overflow-auto">
+            <!-- Top Navigation -->
+            <header class="bg-white shadow-sm">
+                <div class="flex items-center justify-between px-6 py-4">
+                    <div class="flex items-center">
+                        <h1 class="text-xl font-semibold text-gray-800" id="page-title">Хяналтын самбар</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <button class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                                <i class="fas fa-bell text-xl"></i>
+                                <span class="absolute top-0 right-0 h-2 w-2 rounded-full bg-red-500"></span>
+                            </button>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold" id="user-avatar">S</div>
+                            <span class="ml-2 text-sm font-medium" id="username">Сурагч</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="p-6">
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="page-content">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Нийт хичээл</p>
+                                    <h3 class="text-2xl font-bold mt-1">12</h3>
+                                </div>
+                                <div class="bg-blue-100 p-3 rounded-full">
+                                    <i class="fas fa-book text-blue-600"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Дуусгасан даалгавар</p>
+                                    <h3 class="text-2xl font-bold mt-1">24</h3>
+                                </div>
+                                <div class="bg-green-100 p-3 rounded-full">
+                                    <i class="fas fa-check-circle text-green-600"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Дундаж дүн</p>
+                                    <h3 class="text-2xl font-bold mt-1">85%</h3>
+                                </div>
+                                <div class="bg-yellow-100 p-3 rounded-full">
+                                    <i class="fas fa-chart-line text-yellow-600"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Ирцийн хувь</p>
+                                    <h3 class="text-2xl font-bold mt-1">92%</h3>
+                                </div>
+                                <div class="bg-purple-100 p-3 rounded-full">
+                                    <i class="fas fa-user-check text-purple-600"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                        <div class="bg-white rounded-lg shadow p-6 lg:col-span-2">
+                            <div class="flex items-center justify-between mb-4">
+                                <h2 class="text-lg font-semibold">Сүүлийн 7 хоногийн ирц</h2>
+                                <select class="border border-gray-300 rounded-md px-2 py-1 text-sm">
+                                    <option>Сүүлийн 7 хоног</option>
+                                    <option>Сүүлийн 30 хоног</option>
+                                    <option>Энэ семестер</option>
+                                </select>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="attendance-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow p-6">
+                            <h2 class="text-lg font-semibold mb-4">Ойрхон ирэх хичээл</h2>
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <div class="bg-blue-100 p-2 rounded-lg mr-3">
+                                        <i class="fas fa-math text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium">Математик</h4>
+                                        <p class="text-sm text-gray-500">10:00 - 11:30</p>
+                                        <p class="text-sm text-gray-500">Мягмар гараг</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="bg-green-100 p-2 rounded-lg mr-3">
+                                        <i class="fas fa-atom text-green-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium">Физик</h4>
+                                        <p class="text-sm text-gray-500">13:00 - 14:30</p>
+                                        <p class="text-sm text-gray-500">Мягмар гараг</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="bg-yellow-100 p-2 rounded-lg mr-3">
+                                        <i class="fas fa-flask text-yellow-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium">Хими</h4>
+                                        <p class="text-sm text-gray-500">09:00 - 10:30</p>
+                                        <p class="text-sm text-gray-500">Лхагва гараг</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6 mb-6">
+                        <h2 class="text-lg font-semibold mb-4">Сүүлд гаргасан амжилтууд</h2>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Огноо</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Амжилт</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Төрөл</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Дүн</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-05-15</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Математикийн шалгалт</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Шалгалт</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">92%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-05-10</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Физикийн даалгавар</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Даалгавар</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">88%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-05-05</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Химийн туршилт</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Туршилт</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">95%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements Page -->
+                <div id="achievements-page" class="page-content hidden">
+                    <div class="bg-white rounded-lg shadow p-6 mb-6">
+                        <h2 class="text-lg font-semibold mb-4">Амжилт бүртгэх</h2>
+                        <form class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Амжилтын нэр</label>
+                                    <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Төрөл</label>
+                                    <select class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option>Шалгалт</option>
+                                        <option>Даалгавар</option>
+                                        <option>Туршилт</option>
+                                        <option>Бусад</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Дүн</label>
+                                <input type="number" min="0" max="100" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Тайлбар</label>
+                                <textarea rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                            <div>
+                                <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                                    Хадгалах
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-lg font-semibold mb-4">Миний амжилтууд</h2>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Огноо</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Амжилт</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Төрөл</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Дүн</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Үйлдэл</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-05-15</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Математикийн шалгалт</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Шалгалт</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <div class="flex items-center">
+                                                <div class="w-16 bg-gray-200 rounded-full h-2.5 mr-2">
+                                                    <div class="bg-green-500 h-2.5 rounded-full" style="width: 92%"></div>
+                                                </div>
+                                                <span>92%</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-edit"></i></button>
+                                            <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-05-10</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Физикийн даалгавар</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Даалгавар</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <div class="flex items-center">
+                                                <div class="w-16 bg-gray-200 rounded-full h-2.5 mr-2">
+                                                    <div class="bg-green-500 h-2.5 rounded-full" style="width: 88%"></div>
+                                                </div>
+                                                <span>88%</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-edit"></i></button>
+                                            <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-05-05</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Химийн туршилт</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Туршилт</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <div class="flex items-center">
+                                                <div class="w-16 bg-gray-200 rounded-full h-2.5 mr-2">
+                                                    <div class="bg-green-500 h-2.5 rounded-full" style="width: 95%"></div>
+                                                </div>
+                                                <span>95%</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-edit"></i></button>
+                                            <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risk Assessment Page -->
+                <div id="risk-assessment-page" class="page-content hidden">
+                    <div class="bg-white rounded-lg shadow p-6 mb-6">
+                        <h2 class="text-lg font-semibold mb-4">Эрсдлийн судалгаа</h2>
+                        <p class="text-gray-600 mb-6">Дараах асуултуудад хариулж өөрийн сургалтанд тулгарч болох эрсдлийг тодорхойлно уу.</p>
+                        
+                        <form class="space-y-6">
+                            <div class="border-b border-gray-200 pb-6">
+                                <h3 class="text-md font-medium text-gray-900 mb-4">1. Та хичээлдээ ирэхэд ямар нэгэн бэрхшээл тулгардаг уу?</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <input id="q1-1" name="q1" type="radio" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                                        <label for="q1-1" class="ml-3 block text-sm font-medium text-gray-700">Тийм, ихэвчлэн бэрхшээлтэй тулгардаг</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input id="q1-2" name="q1" type="radio" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                                        <label for="q1-2" class="ml-3 block text-sm font-medium text-gray-700">Заримдаа бэрхшээлтэй тулгардаг</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input id="q1-3" name="q1" type="radio" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                                        <label for="q1-3" class="ml-3 block text-sm font-medium text-gray-700">Үгүй, бараг бэрхшээлгүй</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border-b border-gray-200 pb-6">
+                                <h3 class="text-md font-medium text-gray-900 mb-4">2. Та хичээлийн агуулгыг ойлгоход хэцүү байдаг уу?</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <input id="q2-1" name="q2" type="radio" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                                        <label for="q2-1" class="ml-3 block text-sm font-medium text-gray-700">Тийм, ихэвчлэн хэцүү байдаг</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input id="q2-2" name="q2" type="radio" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                                        <label for="q2-2" class="ml-3 block text-sm font-medium text-gray-700">Зарим хичээл хэцүү байдаг</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input id="q2-3" name="q2" type="radio" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                                        <label for="q2-3" class="ml-3 block text-sm font-medium text-gray-700">Үгүй, ихэнхдээ ойлгодог</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border-b border-gray-200 pb-6">
+                                <h3 class="text-md font-medium text-gray-900 mb-4">3. Та гэртээ даалгавраа хийхэд тохиромжтой орчин байдаг уу?</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <input id="q3-1" name="q3" type="radio" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                                        <label for="q3-1" class="ml-3 block text-sm font-medium text-gray-700">Тийм, маш сайн орчинтой</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input id="q3-2" name="q3" type="radio" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                                        <label for="q3-2" class="ml-3 block text-sm font-medium text-gray-700">Дунд зэргийн орчинтой</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input id="q3-3" name="q3" type="radio" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                                        <label for="q3-3" class="ml-3 block text-sm font-medium text-gray-700">Үгүй, тохиромжгүй</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border-b border-gray-200 pb-6">
+                                <h3 class="text-md font-medium text-gray-900 mb-4">4. Та хичээлийн дараа нэмэлт цаг гаргаж судалдаг уу?</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <input id="q4-1" name="q4" type="radio" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                                        <label for="q4-1" class="ml-3 block text-sm font-medium text-gray-700">Тийм, өдөр бүр</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input id="q4-2" name="q4" type="radio" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                                        <label for="q4-2" class="ml-3 block text-sm font-medium text-gray-700">Заримдаа</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input id="q4-3" name="q4" type="radio" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300">
+                                        <label for="q4-3" class="ml-3 block text-sm font-medium text-gray-700">Үгүй, бараг үгүй</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="text-md font-medium text-gray-900 mb-4">5. Нэмэлт тайлбар (Хэрэв таны сургалтанд нөлөөлж буй бусад хүчин зүйл байвал бичнэ үү)</h3>
+                                <textarea rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+
+                            <div>
+                                <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                                    Илгээх
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-lg font-semibold mb-4">Өмнөх үнэлгээнүүд</h2>
+                        <div class="space-y-4">
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="font-medium">2023-05-10</h3>
+                                        <p class="text-sm text-gray-500">Эрсдлийн түвшин: Дундаж</p>
+                                    </div>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                        Дундаж
+                                    </span>
+                                </div>
+                                <p class="mt-2 text-sm text-gray-600">Хичээлийн агуулгыг ойлгоход заримдаа хэцүү байдаг. Гэрийн даалгавар хийхэд тохиромжтой орчинтой.</p>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h3 class="font-medium">2023-04-15</h3>
+                                        <p class="text-sm text-gray-500">Эрсдлийн түвшин:  Өндөр</p>
+                                    </div>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                         Өндөр
+                                    </span>
+                                </div>
+                                <p class="mt-2 text-sm text-gray-600">Хичээлд ирэхэд ихэвчлэн бэрхшээлтэй тулгардаг. Гэрийн даалгавар хийхэд тохиромжгүй орчинтой.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Psychological Support Page -->
+                <div id="psych-support-page" class="page-content hidden">
+                    <div class="bg-white rounded-lg shadow p-6 mb-6">
+                        <h2 class="text-lg font-semibold mb-4">Сэтгэл зүйн тусламж</h2>
+                        <p class="text-gray-600 mb-6">Хэрэв танд сэтгэл зүйн тусламж хэрэгтэй бол доорх маягтаар холбогдоно уу. Бид тантай холбогдох болно.</p>
+                        
+                        <form class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Асуудлын төрөл</label>
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option>Сонгох</option>
+                                    <option>Сургалтын дарамт</option>
+                                    <option>Гэр бүлийн асуудал</option>
+                                    <option>Найз нөхдийн асуудал</option>
+                                    <option>Бусад</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Тайлбар</label>
+                                <textarea rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Асуудлаа дэлгэрэнгүй бичнэ үү..."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Холбоо барих дуртай цаг</label>
+                                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Жишээ нь: Даваа гараг 14:00-16:00">
+                            </div>
+                            <div>
+                                <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                                    Илгээх
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-lg font-semibold mb-4">Тусламжийн материал</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition duration-200">
+                                <div class="bg-blue-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-3">
+                                    <i class="fas fa-book-open text-blue-600"></i>
+                                </div>
+                                <h3 class="font-medium mb-1">Сургалтын дарамтыг хэрхэн зохицуулах вэ?</h3>
+                                <p class="text-sm text-gray-600">Сургалтын дарамтыг зохицуулах 10 арга...</p>
+                                <a href="#" class="text-blue-600 text-sm inline-block mt-2 hover:underline">Дэлгэрэнгүй</a>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition duration-200">
+                                <div class="bg-green-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-3">
+                                    <i class="fas fa-users text-green-600"></i>
+                                </div>
+                                <h3 class="font-medium mb-1">Найз нөхөдтэйгээ харилцах</h3>
+                                <p class="text-sm text-gray-600">Найз нөхөдтэйгээ сайн харилцах нууц...</p>
+                                <a href="#" class="text-blue-600 text-sm inline-block mt-2 hover:underline">Дэлгэрэнгүй</a>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition duration-200">
+                                <div class="bg-purple-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-3">
+                                    <i class="fas fa-brain text-purple-600"></i>
+                                </div>
+                                <h3 class="font-medium mb-1">Сэтгэлзүйн эрүүл мэнд</h3>
+                                <p class="text-sm text-gray-600">Сэтгэлзүйн эрүүл мэндийг хэрхэн хамгаалах вэ...</p>
+                                <a href="#" class="text-blue-600 text-sm inline-block mt-2 hover:underline">Дэлгэрэнгүй</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manage Surveys Page -->
+                <div id="manage-surveys-page" class="page-content hidden">
+                    <div class="bg-white rounded-lg shadow p-6 mb-6">
+                        <h2 class="text-lg font-semibold mb-4">Шинэ судалгаа үүсгэх</h2>
+                        <form id="new-survey-form" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Судалгааны нэр</label>
+                                <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Тайлбар</label>
+                                <textarea rows="2" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                            <div id="questions-container">
+                                <div class="question-item border border-gray-200 rounded-lg p-4 mb-4">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <label class="block text-sm font-medium text-gray-700">Асуулт #1</label>
+                                        <button type="button" class="remove-question text-red-600 hover:text-red-800 text-sm">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                    <input type="text" placeholder="Асуулт оруулах" required class="w-full px-4 py-2 border border-gray-300 rounded-md mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <div class="options-container space-y-2">
+                                        <div class="option-item flex items-center">
+                                            <input type="text" placeholder="Сонголт" required class="flex-1 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            <button type="button" class="remove-option ml-2 text-red-600 hover:text-red-800">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="add-option mt-2 text-blue-600 hover:text-blue-800 text-sm">
+                                        <i class="fas fa-plus mr-1"></i> Сонголт нэмэх
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" id="add-question" class="bg-gray-200 text-gray-800 py-2 px-4 rounded-md hover:bg-gray-300 transition duration-200">
+                                <i class="fas fa-plus mr-1"></i> Асуулт нэмэх
+                            </button>
+                            <div class="pt-4">
+                                <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                                    Хадгалах
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-lg font-semibold mb-4">Миний судалгаанууд</h2>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Нэр</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Асуултын тоо</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Огноо</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Үйлдэл</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Сургалтын бэрхшээл</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2023-05-20</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <button class="text-blue-600 hover:text-blue-800 mr-3"><i class="fas fa-edit"></i></button>
+                                            <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Page -->
+                <div id="reports-page" class="page-content hidden">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-lg font-semibold mb-4">Улирлын эцсийн тайлан</h2>
+                        <div class="space-y-4">
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <h3 class="font-medium mb-2">Сурагчийн мэдээлэл</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Анги</label>
+                                        <select class="w-full px-4 py-2 border border-gray-300 rounded-md">
+                                            <option>Бүх анги</option>
+                                            <option>10А</option>
+                                            <option>10Б</option>
+                                            <option>11А</option>
+                                            <option>11Б</option>
+                                            <option>12А</option>
+                                            <option>12Б</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Улирал</label>
+                                        <select class="w-full px-4 py-2 border border-gray-300 rounded-md">
+                                            <option>1-р улирал</option>
+                                            <option>2-р улирал</option>
+                                            <option>3-р улирал</option>
+                                            <option>4-р улирал</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Формат</label>
+                                        <select class="w-full px-4 py-2 border border-gray-300 rounded-md">
+                                            <option>PDF</option>
+                                            <option>Excel</option>
+                                            <option>Word</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <h4 class="text-sm font-medium">Оролцсон сурагчид: <span class="font-normal">35</span></h4>
+                                        <h4 class="text-sm font-medium">Дүрэмт хувцас: <span class="font-normal">92%</span></h4>
+                                        <h4 class="text-sm font-medium">Сурах бичиг: <span class="font-normal">85%</span></h4>
+                                    </div>
+                                    <button class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200">
+                                        <i class="fas fa-download mr-2"></i> Тайлан татах
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Page -->
+                <div id="profile-page" class="page-content hidden">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-lg font-semibold mb-6">Хувийн мэдээлэл</h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="md:col-span-1">
+                                <div class="flex flex-col items-center">
+                                    <div class="h-32 w-32 rounded-full bg-blue-500 flex items-center justify-center text-white text-4xl font-bold mb-4" id="profile-avatar">S</div>
+                                    <h3 class="text-xl font-semibold" id="profile-name">Сурагч Оюутан</h3>
+                                    <p class="text-gray-600" id="profile-email">student@school.edu</p>
+                                    <button class="mt-4 text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                        <i class="fas fa-camera mr-1"></i> Зураг солих
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="md:col-span-2">
+                                <form class="space-y-4">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Овог</label>
+                                            <input type="text" value="Оюутан" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Нэр</label>
+                                            <input type="text" value="Сурагч" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">И-мэйл</label>
+                                        <input type="email" value="student@school.edu" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Утасны дугаар</label>
+                                        <input type="tel" value="99119911" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Анги</label>
+                                        <input type="text" value="10А" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Дүрэмт хувцас</label>
+                                            <select class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                                <option value="complete">Бүрэн</option>
+                                                <option value="partial">Хэсэгчлэн</option>
+                                                <option value="none">Дутуу</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Сурах бичиг</label>
+                                            <select class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                                <option value="complete">Бүрэн</option>
+                                                <option value="partial">Хэсэгчлэн</option>
+                                                <option value="none">Дутуу</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="pt-4">
+                                        <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                                            Хадгалах
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6 mt-6">
+                        <h2 class="text-lg font-semibold mb-4">Нууц үг солих</h2>
+                        <form class="space-y-4 max-w-md">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Одоогийн нууц үг</label>
+                                <input type="password" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Шинэ нууц үг</label>
+                                <input type="password" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Шинэ нууц үг (давтах)</label>
+                                <input type="password" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                                    Нууц үг солих
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Login functionality
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            
+            // Simple validation - check if it's a gmail address
+            if (email.endsWith('@gmail.com')) {
+                // Hide login page, show dashboard
+                document.getElementById('login-page').classList.add('hidden');
+                document.getElementById('dashboard').classList.remove('hidden');
+                
+                // Check if teacher (ends with @school.edu)
+                if (email.endsWith('@school.edu')) {
+                    document.querySelectorAll('.teacher-only').forEach(el => {
+                        el.classList.remove('hidden');
+                    });
+                }
+                
+                // Set user info
+                const username = email.split('@')[0];
+                document.getElementById('user-avatar').textContent = username.charAt(0).toUpperCase();
+                document.getElementById('username').textContent = username;
+                document.getElementById('profile-avatar').textContent = username.charAt(0).toUpperCase();
+                document.getElementById('profile-name').textContent = username + ' Оюутан';
+                document.getElementById('profile-email').textContent = email;
+                
+                // Initialize charts and survey management
+                initCharts();
+                initSurveyManagement();
+            } else {
+                alert('Зөвхөн Gmail хаягаар нэвтрэх боломжтой');
+            }
+        });
+
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('login-page').classList.remove('hidden');
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+        });
+
+        // Navigation between pages
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(el => {
+                    el.classList.remove('active');
+                });
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Hide all pages
+                document.querySelectorAll('.page-content').forEach(page => {
+                    page.classList.add('hidden');
+                });
+                
+                // Show selected page
+                const pageId = this.getAttribute('data-page') + '-page';
+                document.getElementById(pageId).classList.remove('hidden');
+                
+                // Update page title
+                const pageTitle = this.querySelector('.nav-text').textContent;
+                document.getElementById('page-title').textContent = pageTitle;
+            });
+        });
+
+        // Toggle sidebar
+        document.getElementById('toggle-sidebar').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('main-content');
+            
+            sidebar.classList.toggle('sidebar-collapsed');
+            mainContent.classList.toggle('ml-64');
+            mainContent.classList.toggle('ml-20');
+            
+            // Change icon
+            const icon = this.querySelector('i');
+            if (sidebar.classList.contains('sidebar-collapsed')) {
+                icon.classList.remove('fa-chevron-left');
+                icon.classList.add('fa-chevron-right');
+            } else {
+                icon.classList.remove('fa-chevron-right');
+                icon.classList.add('fa-chevron-left');
+            }
+        });
+
+        // Survey management functions
+        function initSurveyManagement() {
+            // Add question
+            document.getElementById('add-question').addEventListener('click', function() {
+                const container = document.getElementById('questions-container');
+                const count = container.querySelectorAll('.question-item').length + 1;
+                
+                const questionHTML = `
+                    <div class="question-item border border-gray-200 rounded-lg p-4 mb-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-sm font-medium text-gray-700">Асуулт #${count}</label>
+                            <button type="button" class="remove-question text-red-600 hover:text-red-800 text-sm">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <input type="text" placeholder="Асуулт оруулах" required class="w-full px-4 py-2 border border-gray-300 rounded-md mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <div class="options-container space-y-2">
+                            <div class="option-item flex items-center">
+                                <input type="text" placeholder="Сонголт" required class="flex-1 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <button type="button" class="remove-option ml-2 text-red-600 hover:text-red-800">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="button" class="add-option mt-2 text-blue-600 hover:text-blue-800 text-sm">
+                            <i class="fas fa-plus mr-1"></i> Сонголт нэмэх
+                        </button>
+                    </div>
+                `;
+                
+                container.insertAdjacentHTML('beforeend', questionHTML);
+                initQuestionEvents(container.lastElementChild);
+            });
+
+            // Initialize events for a question element
+            function initQuestionEvents(questionEl) {
+                // Add option
+                questionEl.querySelector('.add-option').addEventListener('click', function() {
+                    const optionsContainer = questionEl.querySelector('.options-container');
+                    const optionHTML = `
+                        <div class="option-item flex items-center">
+                            <input type="text" placeholder="Сонголт" required class="flex-1 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <button type="button" class="remove-option ml-2 text-red-600 hover:text-red-800">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    `;
+                    optionsContainer.insertAdjacentHTML('beforeend', optionHTML);
+                });
+
+                // Remove question
+                questionEl.querySelector('.remove-question').addEventListener('click', function() {
+                    questionEl.remove();
+                });
+
+                // Delegate option removal
+                questionEl.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('remove-option') || e.target.closest('.remove-option')) {
+                        const optionItem = e.target.closest('.option-item');
+                        if (optionItem && questionEl.querySelectorAll('.option-item').length > 1) {
+                            optionItem.remove();
+                        }
+                    }
+                });
+            }
+
+            // Initialize first question
+            const firstQuestion = document.querySelector('.question-item');
+            if (firstQuestion) {
+                initQuestionEvents(firstQuestion);
+            }
+
+            // Form submission
+            document.getElementById('new-survey-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Судалгаа амжилттай хадгалагдлаа!');
+                // Here you would normally send the data to your backend
+            });
+        }
+
+        // Initialize charts
+        function initCharts() {
+            // Attendance chart
+            const attendanceCtx = document.getElementById('attendance-chart').getContext('2d');
+            new Chart(attendanceCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба', 'Ням'],
+                    datasets: [{
+                        label: 'Ирц %',
+                        data: [90, 95, 100, 85, 95, 80, 90],
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
